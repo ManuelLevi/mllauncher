@@ -152,7 +152,7 @@ bool App::init() {
     update_rates();
 
     if (!platform::register_hotkey([this] { push_event(hotkey_event_); })) {
-        return SDL_SetError("Control+Space is not available");
+        return SDL_SetError("Command+Space is not available");
     }
     settings_.refresh();
     apply_settings();

@@ -31,7 +31,7 @@ bool register_hotkey(std::function<void()> on_press) {
     const EventTargetRef target = GetEventDispatcherTarget();
     EventHotKeyRef hotkey = nullptr;
     return InstallEventHandler(target, on_hotkey, 1, &pressed, nullptr, nullptr) == noErr &&
-           RegisterEventHotKey(kVK_Space, controlKey, kHotkeyId, target, 0, &hotkey) == noErr;
+           RegisterEventHotKey(kVK_Space, cmdKey, kHotkeyId, target, 0, &hotkey) == noErr;
 }
 
 }  // namespace mll::platform

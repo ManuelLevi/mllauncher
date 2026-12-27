@@ -55,7 +55,8 @@ Drawn on the CPU to save memory.
 
 * Starts at login
 
-Press Control+Space to open it. To build it:
+Press Command+Space to open it. Spotlight uses the same keys, so turn off its shortcut first, in
+System Settings > Keyboard > Keyboard Shortcuts. To build it:
 
 ```sh
 brew install cmake ninja sdl3 sdl3_ttf
