@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "check",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/check",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "MLL_SANITIZE": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "release", "configurePreset": "release" },
+    { "name": "check", "configurePreset": "check" }
+  ],
+  "testPresets": [
+    { "name": "release", "configurePreset": "release", "output": { "outputOnFailure": true } },
+    { "name": "check", "configurePreset": "check", "output": { "outputOnFailure": true } }
+  ]
+}
