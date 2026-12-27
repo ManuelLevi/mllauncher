@@ -28,7 +28,8 @@ SDL_Surface* IconKeeper::find(const platform::IconRequest& request) {
     }
     {
         const std::lock_guard lock(lock_);
-        if (loading_ == request) {
+        // It may have arrived just now. Then its news are on the way too.
+        if (loading_ == request || loaded_.contains(request)) {
             return nullptr;
         }
         std::erase(wanted_, request);
